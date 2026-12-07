@@ -1,183 +1,222 @@
 <!doctype html>
 <html lang="uk">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="theme-color" content="#082c40">
-    <title>HYDRONOM | Сантехніка та опалення</title>
-    <style>
-      * {
-      box-sizing:border-box
-      }
-
-      body {
-      margin:0;
-      min-height:100svh;
-      display:grid;
-      place-items:center;
-      background:radial-gradient(ellipse at top,#165773,#082c40 65%);
-      color:white;
-      font:16px system-ui,sans-serif;
-      padding:24px
-      }
-
-      main {
-      width:min(100%,420px);
-      text-align:center
-      }
-
-      .logo {
-      margin:auto;
-      width:80px;
-      height:80px;
-      background:#e0f8ff;
-      color:#087da2;
-      border-radius:24px;
-      display:grid;
-      place-items:center
-      }
-
-      h1 {
-      font-size:36px;
-      letter-spacing:3px;
-      margin:20px 0 4px
-      }
-
-      p {
-      color:#b7d4df;
-      margin:0 0 32px
-      }
-
-      a,button {
-      display:flex;
-      align-items:center;
-      gap:16px;
-      width:100%;
-      padding:18px;
-      margin:12px 0;
-      border:0;
-      border-radius:16px;
-      background:white;
-      color:#082c40;
-      text-decoration:none;
-      text-align:left;
-      font:inherit;
-      cursor:pointer
-      }
-
-      a:first-of-type {
-      background:#b8efff
-      }
-
-      a svg,button svg {
-      width:25px;
-      height:25px;
-      flex:none;
-      fill:none;
-      stroke:currentColor;
-      stroke-width:1.8;
-      stroke-linecap:round;
-      stroke-linejoin:round
-      }
-
-      span {
-      flex:1
-      }
-
-      small {
-      display:block;
-      color:#526c79;
-      margin-top:4px
-      }
-
-      footer {
-      margin-top:32px;
-      color:#a5c7d5;
-      font-size:12px;
-      letter-spacing:2px
-      }
-
-      dialog {
-      border:0;
-      border-radius:20px;
-      padding:24px;
-      color:#082c40;
-      max-width:90%
-      }
-
-      dialog::backdrop {
-      background:#0008
-      }
-
-      dialog button {
-      background:#082c40;
-      color:white;
-      justify-content:center
-      }
-
-      a:focus-visible,button:focus-visible {
-      outline:3px solid #70dfff;
-      outline-offset:3px
-      }
-
-
-    </style>
-  </head>
-  <body>
-    <main>
-      <div class="logo">
-        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-          <path d="M12 2C9 7 5 10 5 15a7 7 0 0 0 14 0c0-5-4-8-7-13Z"/>
-          <path d="M8 15a4 4 0 0 0 4 4"/>
-        </svg>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>HYDRONOM — сантехніка та опалення</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px system-ui; color: #142c40; background: #f5f8fa; }
+    header, main, footer { max-width: 1200px; margin: auto; padding: 24px; }
+    header, nav, .filters { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    header { justify-content: space-between; }
+    .logo { font-size: 25px; letter-spacing: 2px; color: #087eaa; font-weight: 800; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; padding: 12px; border-radius: 9px; border: 1px solid #dbe5eb; }
+    button, .cta { background: #087eaa; color: white; border: 0; cursor: pointer; padding: 12px 18px; border-radius: 9px; display: inline-block; }
+    .hero { background: linear-gradient(115deg,#102d43,#146d89); color: white; border-radius: 22px; padding: 50px 30px; }
+    h1 { font-size: clamp(32px,6vw,62px); margin: 12px 0; }
+    .hero p { color: #d4edf5; max-width: 520px; }
+    .filters { margin: 20px 0; }
+    .products { display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap: 16px; }
+    article { background: white; border: 1px solid #e1e9ed; border-radius: 14px; padding: 15px; display: flex; flex-direction: column; gap: 10px; }
+    .pic { height: 155px; background: #e8f2f6; border-radius: 10px; display: grid; place-items: center; }
+    .pic svg { width: 100px; height: 100px; fill: none; stroke: #527b8d; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+    h3 { margin: 0; } small { color: #627b8b; }
+    article button:first-of-type { margin-top: auto; }
+    .price { font-size: 23px; font-weight: 800; }
+    section { margin-bottom: 38px; }
+    .about { padding: 25px; background: #e6f0f4; border-radius: 18px; }
+    dialog { border: 0; border-radius: 16px; padding: 24px; width: min(480px,94vw); max-height: 90vh; overflow: auto; }
+    dialog::backdrop { background: #102d4388; }
+    .line { display: flex; gap: 8px; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #ddd; }
+    footer { border-top: 1px solid #dbe5eb; }
+    @media(max-width:600px) {
+      header, main, footer { padding: 16px; }
+      .products { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+      article { padding: 10px; } .pic { height: 110px; } h3 { font-size: 15px; }
+      article button { padding: 10px; font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="logo" href="./">HYDRONOM</a>
+    <nav><a href="#catalog">Каталог</a><a href="#about">Про нас</a><a href="./links.html">Контакти / QR</a></nav>
+    <button onclick="showCart()">Кошик (<span id="count">0</span>)</button>
+  </header>
+  <main>
+    <section class="hero">
+      <small style="color:#b8efff">САНТЕХНІКА · ОПАЛЕННЯ · ЧЕРНІВЦІ</small>
+      <h1>Комфорт починається з деталей.</h1>
+      <p>Все необхідне для ванної кімнати, дому та системи опалення.</p>
+      <a class="cta" href="#catalog">Переглянути каталог →</a>
+    </section>
+    <section id="catalog">
+      <h2>Каталог товарів</h2>
+      <div class="filters">
+        <input id="search" placeholder="Пошук товарів" oninput="render()">
+        <select id="category" onchange="render()"><option>Усі</option></select>
+        <select id="sort" onchange="render()"><option value="0">За замовчуванням</option><option value="1">Від дешевих</option><option value="2">Від дорогих</option></select>
       </div>
-      <h1>HYDRONOM</h1>
-      <p>Сантехніка та опалення</p>
-      <a href="https://www.instagram.com/hydronom.shop/">
-        <svg viewBox="0 0 24 24">
-          <rect x="3" y="3" width="18" height="18" rx="5"/>
-          <circle cx="12" cy="12" r="4"/>
-          <path d="M17 7h.01"/>
-        </svg>
-        <span>
-          <b>Instagram</b>
-          <small>@hydronom.shop</small>
-        </span>›</a>
-        <a href="https://maps.app.goo.gl/qieWqozALbnFHHBKA?g_st=ic">
-          <svg viewBox="0 0 24 24">
-            <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/>
-            <circle cx="12" cy="10" r="3"/>
-          </svg>
-          <span>
-            <b>Як нас знайти</b>
-            <small>Google Maps</small>
-          </span>›</a>
-          <a href="tel:+380665055956">
-            <svg viewBox="0 0 24 24">
-              <path d="M5 3h4l2 5-3 2a14 14 0 0 0 6 6l2-3 5 2v4c0 2-2 2-3 2C10 20 4 14 3 6c0-1 0-3 2-3Z"/>
-            </svg>
-            <span>
-              <b>Зателефонувати</b>
-              <small>066 505 59 56</small>
-            </span>›</a>
-            <button onclick="document.getElementById('soon').showModal()">
-              <svg viewBox="0 0 24 24">
-                <circle cx="12" cy="12" r="9"/>
-                <ellipse cx="12" cy="12" rx="4" ry="9"/>
-                <path d="M3 12h18"/>
-              </svg>
-              <span>
-                <b>Інтернет-магазин</b>
-                <small>Незабаром відкриття</small>
-              </span>›</button>
-              <footer>HYDRONOM · ЧЕРНІВЦІ</footer>
-            </main>
-            <dialog id="soon">
-              <h2>Скоро відкриття!</h2>
-              <div>Наш інтернет-магазин готується до запуску. Зараз можна зв’язатися з нами через Instagram або телефон.</div>
-              <form method="dialog">
-                <button>Закрити</button>
-              </form>
-            </dialog>
-          </body>
-        </html>
+      <div class="products" id="products"></div>
+      <p><small>Демонстраційний асортимент, ціни та ілюстрації умовні.</small></p>
+    </section>
+    <section class="about" id="about">
+      <h2>Про HYDRONOM</h2>
+      <p>Магазин сантехніки та обладнання для опалення. Для підбору товарів, уточнення наявності та оформлення замовлення звертайтеся до консультанта.</p>
+      <a class="cta" href="tel:+380665055956">Отримати консультацію</a>
+      <h3>Як замовити?</h3>
+      <p>Оберіть товари, додайте до кошика, скопіюйте замовлення та надішліть його в Instagram.</p>
+    </section>
+  </main>
+  <footer>
+    <b class="logo">HYDRONOM</b>
+    <p><a href="tel:+380665055956">066 505 59 56</a></p>
+    <p><a href="https://www.instagram.com/hydronom.shop/">Instagram ↗</a></p>
+    <p><a href="https://maps.app.goo.gl/qieWqozALbnFHHBKA?g_st=ic">Google Maps ↗</a></p>
+    <p><a href="./links.html">QR-візитка та контакти →</a></p>
+  </footer>
+  <dialog id="cart">
+    <h2>Ваш кошик</h2>
+    <div id="items"></div>
+    <h3 id="total"></h3>
+    <button onclick="checkout()">Скопіювати замовлення</button>
+    <p id="status">Демо: онлайн-оплата не підключена.</p>
+    <p><a href="https://www.instagram.com/hydronom.shop/">Перейти в Instagram ↗</a></p>
+    <button onclick="cart.close()">Закрити</button>
+  </dialog>
+  <dialog id="detail">
+    <div id="detailBody"></div>
+    <button onclick="detail.close()">Закрити</button>
+  </dialog>
+  <script>
+    const data = [
+  [
+    "Змішувач для кухні",
+    "Змішувачі",
+    1490
+  ],
+  [
+    "Змішувач для умивальника",
+    "Змішувачі",
+    1190
+  ],
+  [
+    "Душова система",
+    "Душові системи",
+    3890
+  ],
+  [
+    "Електричний бойлер 80 л",
+    "Бойлери",
+    6490
+  ],
+  [
+    "Панельний радіатор",
+    "Опалення",
+    3290
+  ],
+  [
+    "Циркуляційний насос",
+    "Опалення",
+    2190
+  ],
+  [
+    "Керамічний умивальник",
+    "Сантехніка",
+    2490
+  ],
+  [
+    "Компактний унітаз",
+    "Сантехніка",
+    4590
+  ],
+  [
+    "Чорний кухонний змішувач",
+    "Змішувачі",
+    2390
+  ],
+  [
+    "Душова стійка",
+    "Душові системи",
+    1890
+  ],
+  [
+    "Бойлер 50 л",
+    "Бойлери",
+    4990
+  ],
+  [
+    "Радіатор 600 мм",
+    "Опалення",
+    2890
+  ],
+  [
+    "Накладний умивальник",
+    "Сантехніка",
+    3190
+  ],
+  [
+    "Насос для опалення",
+    "Опалення",
+    3490
+  ],
+  [
+    "Бойлер 100 л",
+    "Бойлери",
+    7990
+  ],
+  [
+    "Душова система з верхнім душем",
+    "Душові системи",
+    5490
+  ]
+];
+    const shapes = {
+      'Змішувачі': '<path d="M30 90V30Q30 15 50 15H75Q90 15 90 35V45H75M15 90H45M30 65H55"/>',
+      'Душові системи': '<path d="M25 95V10H75V25M60 25H90M65 35V45M75 35V45M85 35V45"/>',
+      'Бойлери': '<rect x="25" y="5" width="60" height="90" rx="20"/><circle cx="55" cy="75" r="5"/>',
+      'Опалення': '<rect x="10" y="25" width="90" height="65" rx="5"/><path d="M25 35V80M40 35V80M55 35V80M70 35V80M85 35V80"/>',
+      'Сантехніка': '<ellipse cx="55" cy="35" rx="45" ry="15"/><path d="M10 35Q20 90 55 90Q90 90 100 35"/>'
+    };
+    const el = id => document.getElementById(id);
+    const money = n => n.toLocaleString('uk-UA') + ' ₴';
+    let basket = {};
+    try { basket = JSON.parse(localStorage.getItem('hydronomCart') || '{}'); } catch {}
+    for (const c of new Set(data.map(p => p[1]))) el('category').add(new Option(c));
+    function picture(p) {
+      return '<div class="pic"><svg viewBox="0 0 110 110">' + shapes[p[1]] + '</svg></div>';
+    }
+    function render() {
+      let list = data.map((p,i) => ({p,i})).filter(({p}) => (el('category').value === 'Усі' || p[1] === el('category').value) && p[0].toLowerCase().includes(el('search').value.toLowerCase()));
+      if (el('sort').value !== '0') list.sort((a,b) => (a.p[2]-b.p[2])*(el('sort').value==='1'?1:-1));
+      el('products').innerHTML = list.map(({p,i}) => pictureCard(p,i)).join('') || 'Товарів не знайдено.';
+    }
+    function pictureCard(p,i) {
+      return '<article>'+picture(p)+'<h3>'+p[0]+'</h3><small>'+p[1]+'</small><div class="price">'+money(p[2])+'</div><button onclick="add('+i+')">До кошика</button><button onclick="showDetail('+i+')">Детальніше</button></article>';
+    }
+    function add(i) { basket[i]=(basket[i]||0)+1; sync(); }
+    function removeItem(i) { if(--basket[i]<=0) delete basket[i]; sync(); }
+    function sync() {
+      try { localStorage.setItem('hydronomCart',JSON.stringify(basket)); } catch {}
+      el('count').textContent=Object.values(basket).reduce((a,b)=>a+b,0);
+      el('items').innerHTML=Object.entries(basket).map(([i,n])=>'<div class="line"><span>'+data[i][0]+' × '+n+'</span><button onclick="removeItem('+i+')">−</button><button onclick="add('+i+')">+</button></div>').join('')||'Кошик порожній';
+      el('total').textContent='Разом: '+money(Object.entries(basket).reduce((s,[i,n])=>s+data[i][2]*n,0));
+    }
+    function showCart() { sync(); el('cart').showModal(); }
+    function showDetail(i) {
+      const p=data[i];
+      el('detailBody').innerHTML=picture(p)+'<h2>'+p[0]+'</h2><p>'+p[1]+' · Демонстраційна позиція</p><p>Характеристики та наявність уточнюйте у консультанта.</p><h3>'+money(p[2])+'</h3><p><button onclick="add('+i+')">Додати до кошика</button></p>';
+      el('detail').showModal();
+    }
+    async function checkout() {
+      if(!Object.keys(basket).length) return;
+      const t='Замовлення HYDRONOM:\n'+Object.entries(basket).map(([i,n])=>data[i][0]+' × '+n).join('\n')+'\n'+el('total').textContent;
+      try { await navigator.clipboard.writeText(t); el('status').textContent='Скопійовано. Надішліть в Instagram.'; } catch { el('status').textContent=t; }
+    }
+    render();
+    sync();
+  </script>
+</body>
+</html>
